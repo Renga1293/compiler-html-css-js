@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>HTML COMPILER</title>
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: arial,sans-serif;
+            }
+            body{
+                background: #1e1e1e;
+                color: white;
+                height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+            header{
+                background: #111;
+                padding: 15px;
+                text-align: center;
+                font-size: 24px;
+                font-weight: bold;
+            }
+            .container{
+                flex:1;
+                display: flex;
+
+            }
+            .editor{
+                width: 50%;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding: 10px;
+                background:#252526;
+
+            }
+            .box{
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+            }
+            label{
+                background: #333;
+                padding: 8px;
+                font-weight: bold;
+            }
+            textarea{
+                flex: 1;
+                resize: none;
+                border: none;
+                outline: none;
+                padding: 10px;
+                background: #1e1e1e;
+                color: #fff;
+                font-size: 14px;
+            }
+            .output{
+                width: 50%;
+                background: white;
+
+            }
+            .buttons{
+                display: flex;
+                gap: 10px;
+                padding:10px;
+                background: #111;
+            }
+            button{
+                padding: 10px;
+                border: none;
+                cursor: pointer;
+                border-radius: 5px;
+                font-weight: bold;
+            }
+            .clear{
+                background: #dc3545;
+                color: white;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            html css javascript compiler
+        </header>
+        <div class="buttons">
+        <button class="run" onclick="runCode()">Run code</button>
+        <button class="clear" onclick="clearCode()">Clear</button>
+
+        </div>
+         <div class="container">
+            <div class="editor">
+                <div class="box">
+                    <label>HTML</label>
+                    <textarea id="htmlCode"><h1> hello aers</h1></textarea>
+                </div>
+                <div class="box">
+                    <label>CSS</label>
+                    <textarea id="cssCode">
+                        h1{
+                            color:black ;
+                            text-align:center;
+                        }
+                    </textarea>
+                </div>
+                <div class="box">
+                    <label>JAVASCRIPT</label>
+                    <textarea id="jsCode">console.log("hello aers")</textarea>
+                </div>
+
+            </div>
+            <div class="output">
+                <iframe id="output"></iframe>
+            </div>
+         </div>
+         <script>
+            function runCode(){
+                const html=document.getElementById("htmlCode").value;
+                const css=document.getElementById("cssCode").value;
+                const js=document.getElementById("jsCode").value;
+                const output=document.getElementById("output");
+
+                const code=`<!DOCTYPE html>
+                <html>
+                <head>
+                    <style>
+                        ${css}
+                        </style>
+                        </head>
+                        <body>
+                            ${html}
+                            <script>
+                                ${js}
+                                <\/script>
+                                </body>
+                                </html>
+                                `;
+                                output.srcdoc=code;
+
+            }
+            function clearCode(){
+                const html=document.getElementById("htmlCode").value="";
+                const css=document.getElementById("cssCode").value="";
+                const js=document.getElementById("jsCode").value="";
+                const output=document.getElementById("output").srcdoc="";
+            }
+            runCode();
+
+         </script>
+         </body>
+
+
+    </body>
+</html>
